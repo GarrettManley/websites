@@ -153,6 +153,10 @@ decisions:
   - title: The overlay is a separate process, read-only on the store
     heldBy: "SQLite's read-only open flag, plus a test that scans the overlay's source for any writer, lock or log-file name."
     limit: "No test checks that capture survives an overlay crash; that follows from the design. Budget measured by hand: 121.0 MiB and 1.78% of one core with capture, against 150 MiB and 2%; a later re-measure in play is unverified."
+  - title: The opponent's board is counted in full and named only where revealed
+    rejected: "Keeping the earlier rule with a smaller tool: opponent life, hand size and land totals only. Deferring the tool until the parser stores opponent permanent counts."
+    heldBy: "Tests pin the statement's text: an opponent's battlefield row takes a card id only from a reveal in the same game, never the face-down id. A source scan fails if another statistics module or view names the board table."
+    limit: "Some permanents fail the rule and are counted unnamed (70 of 4,408 non-token rows measured): one whose id changed after first sight, or one the opponent controls but does not own. A reveal after the snapshot names a row."
 ---
 
 import System from "./mtga-companion.system.svg";
