@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dgm" id="mtga-storage" role="img" aria-labelledby="mtga-storage-title" aria-describedby="mtga-storage-desc" viewBox="0 0 340 420" width="440" height="544">
   <title id="mtga-storage-title">Storage layers and what a rebuild touches</title>
-  <desc id="mtga-storage-desc">Every derived table can be rebuilt from the raw entries. A versioned parser, at version 4, reads them in order and writes eighteen derived tables, fifteen of them match by match, stamping each run with its version in a run history of one row per parse run. When the recorded version is older than the parser's, the next parse rebuilds every derived table in one transaction. Fourteen SQL views read the derived tables, a card reference, run history and the session table, and never the raw entries. The amber mark is on the raw entries, the input of every rebuild.</desc>
+  <desc id="mtga-storage-desc">Every derived table can be rebuilt from the raw entries. A versioned parser, at version 4, reads them in order and writes eighteen derived tables, fifteen of them match by match, stamping each run with its version in a run history of one row per parse run. When the recorded version is older than the parser's, the next parse rebuilds every derived table in one transaction. Sixteen SQL views read the derived tables, a card reference, run history and the session table, and never the raw entries. The amber mark is on the raw entries, the input of every rebuild.</desc>
   <defs>
     <marker id="mtga-storage-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 Z"/></marker>
   </defs>
@@ -65,7 +65,7 @@
   <rect class="store" x="12" y="346" width="152" height="66" rx="4" />
   <line class="rule" x1="16" y1="347.5" x2="160" y2="347.5" />
   <text class="name" x="24" y="368">Statistics views</text>
-  <text class="note" x="24" y="385">14 SQL views</text>
+  <text class="note" x="24" y="385">16 SQL views</text>
   <text class="note" x="24" y="401">no raw-table reads</text>
 
   <!-- Card reference (data at rest) -->

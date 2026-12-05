@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dgm" id="mtga-system" role="img" aria-labelledby="mtga-system-title" aria-describedby="mtga-system-desc" viewBox="0 0 340 584" width="440" height="756">
   <title id="mtga-system-title">mtga-companion: processes around one SQLite file</title>
-  <desc id="mtga-system-desc">A capture process (Rust standard library, fs4) reads the game's log and commits each entry, byte-exact and hashed, as a raw row in one WAL-mode SQLite file. In the same process a parser (serde_json) turns raw rows into 18 derived tables, which SQL views read, 14 of them statistics views. Writers pass one exclusive lock. An overlay process, an always-on-top window (egui, glow), reads raw rows, and derived data for its record panel, read-only. An MCP server process (rmcp, tokio) answers Claude Code over stdio through a read-only handle. At start-up it may try the lock, never waiting; log catch-up is conditional. The amber mark is on the SQLite file.</desc>
+  <desc id="mtga-system-desc">A capture process (Rust standard library, fs4) reads the game's log and commits each entry, byte-exact and hashed, as a raw row in one WAL-mode SQLite file. In the same process a parser (serde_json) turns raw rows into 18 derived tables, which SQL views read, 16 of them statistics views. Writers pass one exclusive lock. An overlay process, an always-on-top window (egui, glow), reads raw rows, and derived data for its record panel, read-only. An MCP server process (rmcp, tokio) answers Claude Code over stdio through a read-only handle. At start-up it may try the lock, never waiting; log catch-up is conditional. The amber mark is on the SQLite file.</desc>
   <defs>
     <marker id="mtga-system-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 Z"/></marker>
   </defs>
@@ -68,7 +68,7 @@
   <text class="name" x="24" y="324">Raw entries</text>
   <text class="note" x="24" y="341">byte-exact, hashed</text>
   <text class="name" x="160" y="324">Derived data</text>
-  <text class="note" x="160" y="341">18 tables, 14 stat views</text>
+  <text class="note" x="160" y="341">18 tables, 16 stat views</text>
 
   <text class="lbl" x="30" y="383">read-only</text>
   <text class="lbl" x="198" y="383">read-only</text>
@@ -79,7 +79,7 @@
   <text class="tech" x="24" y="473">egui · glow</text>
   <text class="lane-label" x="306" y="409" text-anchor="end">MCP PROCESS</text>
   <text class="name" x="192" y="440">MCP server</text>
-  <text class="note" x="192" y="457">15 read-only tools</text>
+  <text class="note" x="192" y="457">19 read-only tools</text>
   <text class="tech" x="192" y="473">rmcp · tokio</text>
 
   <text class="lbl" x="198" y="513">stdio</text>
