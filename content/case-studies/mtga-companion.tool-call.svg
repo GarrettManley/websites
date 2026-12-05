@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dgm" id="mtga-tool-call" role="img" aria-labelledby="mtga-tool-call-title" aria-describedby="mtga-tool-call-desc" viewBox="0 0 340 590" width="440" height="764">
   <title id="mtga-tool-call-title">One tool call, from question to answer</title>
-  <desc id="mtga-tool-call-desc">Claude Code calls the win-rate tool over stdio. In the daemon crate a server handler on rmcp and tokio, written without tool macros, passes the call to a dispatch function using schemars and serde, which turns arguments into a typed query. In the core library a statistics reader runs literal SQL, returned as reproduce_sql, against one of the 14 statistics views in read-only SQLite, in one read snapshot. The stats envelope gives each win and loss row its sample size, rate and Wilson 95% interval, or counts only below ten games. The response returns through dispatch and handler as one text block. The amber mark is on the stats envelope.</desc>
+  <desc id="mtga-tool-call-desc">Claude Code calls the win-rate tool over stdio. In the daemon crate a server handler on rmcp and tokio, written without tool macros, passes the call to a dispatch function using schemars and serde, which turns arguments into a typed query. In the core library a statistics reader runs literal SQL, returned as reproduce_sql, against one of the 16 statistics views in read-only SQLite, in one read snapshot. The stats envelope gives each win and loss row its sample size, rate and Wilson 95% interval, or counts only below ten games. The response returns through dispatch and handler as one text block. The amber mark is on the stats envelope.</desc>
   <defs>
     <marker id="mtga-tool-call-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 Z"/></marker>
   </defs>
@@ -75,5 +75,5 @@
 
   <text class="lane-label" x="328" y="511" text-anchor="end">READ-ONLY SQLITE</text>
   <text class="name" x="24" y="542">Statistics views</text>
-  <text class="note" x="24" y="559">14 SQL views</text>
+  <text class="note" x="24" y="559">16 SQL views</text>
 </svg>
