@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dgm" id="mtga-overlay" role="img" aria-labelledby="mtga-overlay-title" aria-describedby="mtga-overlay-desc" viewBox="0 0 340 424" width="440" height="549">
   <title id="mtga-overlay-title">The overlay: from a committed row to pixels</title>
-  <desc id="mtga-overlay-desc">The overlay opens the SQLite file read-only. On the poll thread, a read model asks every 250 milliseconds, through SQLite's data_version, whether another connection has committed, reads the new raw rows and pushes them into a live tracker that reuses the parser's code. The tracker produces a live snapshot whose serialized fields are an allow-list of 37 key paths. A view state, the snapshot plus the record, crosses a channel to the render thread, where a renderer that never reads the store, built with egui on glow, draws four boxes over the game. The amber mark is on the live snapshot.</desc>
+  <desc id="mtga-overlay-desc">The overlay opens the SQLite file read-only. On the poll thread, a read model asks every 250 milliseconds, through SQLite's data_version, whether another connection has committed, reads the new raw rows and pushes them into a live tracker that reuses the parser's code. The tracker produces a live snapshot whose serialized fields are an allow-list of 40 key paths. A view state, the snapshot plus the record, crosses a channel to the render thread, where a renderer that never reads the store, built with egui on glow, draws four boxes over the game. The amber mark is on the live snapshot.</desc>
   <defs>
     <marker id="mtga-overlay-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 Z"/></marker>
   </defs>
@@ -32,7 +32,7 @@
 
   <rect class="box" x="182" y="222" width="146" height="52" rx="4" />
   <text class="name" x="194" y="244">Live snapshot</text>
-  <text class="note" x="194" y="261">37 allowed key paths</text>
+  <text class="note" x="194" y="261">40 allowed key paths</text>
   <circle class="node" cx="182" cy="222" r="4.5" />
 
   <path class="edge" d="M182 248 H158" marker-end="url(#mtga-overlay-arrow)" />
