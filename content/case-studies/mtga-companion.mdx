@@ -13,18 +13,18 @@ metrics:
   - { value: "10.6 s", label: "to rebuild all derived data" }
 # Numbers also drawn into the six SVGs and their key files; change them there too:
 # derived tables (18, of which 15 are replaced per match), SQL views (16), tools (19),
-# allow-list key paths (37), parser version (4),
+# allow-list key paths (40), parser version (4),
 # sample-size thresholds (10 and 30) and the Wilson 95% interval, file-error retry limit (20),
 # poll intervals (log 300 ms, overlay 250 ms), read step (at most 8 MiB), capture's lock wait (10 s),
 # response-header fields (eleven, a twelfth under a rank filter or cut), overlay boxes (four),
-# core's share of non-test Rust (77%).
-asOf: 2026-12-05
+# core's share of non-test Rust (76%).
+asOf: 2026-12-07
 notice: "This page is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC."
 stackDetail:
   - layer: Foundation
     tech: Rust
     version: "edition 2024"
-    role: "One Cargo workspace of three crates, about 33,000 lines outside tests: a core library and two binaries that depend on it."
+    role: "One Cargo workspace of three crates, about 34,000 lines outside tests: a core library and two binaries that depend on it."
     why: "A small always-on process with no runtime, in a hot loop over a growing log."
     tier: primary
   - layer: Capture
@@ -148,8 +148,8 @@ decisions:
     limit: "The budget catches the data shapes it seeds: it later passed a second slowdown, of 1.5 to 2.3 times, until a second seed with a large card table was added. The timed comparison is manual."
   - title: The overlay holds the opponent's hidden cards only as counts
     rejected: "Using the opponent's available actions. Reading game memory."
-    heldBy: "An allow-list of 37 snapshot key paths: a new field fails a test until the list file is edited. A second test strips the action list from every game-state message of a recorded 25-match session and requires identical derived tables."
-    limit: "Exact for the opponent's hand, library and face-down cards, which exist only as counts. The revealed-cards list does carry card ids: a tested filter keeps it clean, and admits a card first seen with no zone."
+    heldBy: "An allow-list of 40 snapshot key paths: a new field fails a test until the list file is edited. A second test strips the action list from every game-state message of a recorded 25-match session and requires identical derived tables."
+    limit: "Exact for the opponent's hidden cards, which exist only as counts. Revealed cards carry ids; the filter admits one first seen with no zone. The player's mulligan bottoms, card and count, rest on unit tests and play, not a recording."
   - title: The overlay is a separate process, read-only on the store
     heldBy: "SQLite's read-only open flag, plus a test that scans the overlay's source for any writer, lock or log-file name."
     limit: "No test checks that capture survives an overlay crash; that follows from the design. Budget measured by hand: 121.0 MiB and 1.78% of one core with capture, against 150 MiB and 2%; a later re-measure in play is unverified."
@@ -296,7 +296,7 @@ Real `win_rates` output from a recorded session, reformatted and abridged. Six g
 ```
 
 <View n={5} kind="Threads in one process" title="The overlay reads the store and never writes it"
-  caption="Amber marks the snapshot: a test fails if its serialized keys differ from an allow-list of 37 paths. A second, source-scan test fails if the overlay's code names a writer, the lock or the log file."
+  caption="Amber marks the snapshot: a test fails if its serialized keys differ from an allow-list of 40 paths. A second, source-scan test fails if the overlay's code names a writer, the lock or the log file."
   keyLabel="Overlay path, edge by edge" rows={overlayKey}>
 <Overlay />
 <Fragment slot="answer">
@@ -307,7 +307,7 @@ The poll thread owns a read-only connection and replays the open match in memory
 </View>
 
 <View n={6} kind="Dependency direction" title="Both binaries depend on core, never on each other"
-  caption="Amber marks the core library, which holds about 77% of the workspace's non-test Rust and contains no unsafe code."
+  caption="Amber marks the core library, which holds about 76% of the workspace's non-test Rust and contains no unsafe code."
   keyLabel="Dependencies, edge by edge" rows={dependenciesKey}>
 <Dependencies />
 <Fragment slot="answer">
@@ -346,8 +346,8 @@ pub fn count_vm_work<T>(&self, f: impl FnOnce() -> T) -> (T, u64) {
 
 ## How it was built
 
-I set the goals and anti-goals, accepted sprints against machine-checkable criteria, with misses recorded as failures, and authorised the production migrations. The rule from the first sprint was that each task's test cases and mutations were designed and reviewed before implementation. Claude Code agents wrote the code under an AI controller, and second agents reviewed the tasks, re-running the mutations in most sprints. Three phases and ten sprints landed as 479 commits on 15 days between <time datetime="2026-10-25">2026-10-25</time> and <time datetime="2026-12-05">2026-12-05</time>.
+I set the goals and anti-goals, accepted sprints against machine-checkable criteria, with misses recorded as failures, and authorised the production migrations. The rule from the first sprint was that each task's test cases and mutations were designed and reviewed before implementation. Claude Code agents wrote the code under an AI controller, and second agents reviewed the tasks, re-running the mutations in most sprints. Three phases and eleven sprints landed as 507 commits on 17 days between <time datetime="2026-10-25">2026-10-25</time> and <time datetime="2026-12-07">2026-12-07</time>.
 
 ## What's next
 
-The loop this was built for is not closed yet. Deck versions are identified, listed and compared card by card, and the tools now report results by lands in the kept opening hand and how games end; recording a card swap as an experiment and reporting its effect, with uncertainty, against two baselines is still to build.
+The loop this was built for is not closed yet. Deck versions are identified, listed and compared card by card, and the tools now report results by lands in the kept opening hand and how games end; recording a card swap as an experiment and reporting its effect, with uncertainty, against two baselines is still to build. The next parser version also owes one fix: the stored record of revealed cards counts a card revealed from the library as two copies, where the overlay counts one.
