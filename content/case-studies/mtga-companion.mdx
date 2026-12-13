@@ -13,12 +13,12 @@ metrics:
   - { value: "10.6 s", label: "to rebuild all derived data" }
 # Numbers also drawn into the six SVGs and their key files; change them there too:
 # derived tables (18, of which 15 are replaced per match), SQL views (16), tools (19),
-# allow-list key paths (40), parser version (4),
+# allow-list key paths (42), parser version (4),
 # sample-size thresholds (10 and 30) and the Wilson 95% interval, file-error retry limit (20),
 # poll intervals (log 300 ms, overlay 250 ms), read step (at most 8 MiB), capture's lock wait (10 s),
 # response-header fields (eleven, a twelfth under a rank filter or cut), overlay boxes (four),
 # core's share of non-test Rust (76%).
-asOf: 2026-12-07
+asOf: 2026-12-13
 notice: "This page is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC."
 stackDetail:
   - layer: Foundation
@@ -148,7 +148,7 @@ decisions:
     limit: "The budget catches the data shapes it seeds: it later passed a second slowdown, of 1.5 to 2.3 times, until a second seed with a large card table was added. The timed comparison is manual."
   - title: The overlay holds the opponent's hidden cards only as counts
     rejected: "Using the opponent's available actions. Reading game memory."
-    heldBy: "An allow-list of 40 snapshot key paths: a new field fails a test until the list file is edited. A second test strips the action list from every game-state message of a recorded 25-match session and requires identical derived tables."
+    heldBy: "An allow-list of 42 snapshot key paths: a new field fails a test until the list file is edited. A second test strips the action list from every game-state message of a recorded 25-match session and requires identical derived tables."
     limit: "Exact for the opponent's hidden cards, which exist only as counts. Revealed cards carry ids; the filter admits one first seen with no zone. The player's mulligan bottoms, card and count, rest on unit tests and play, not a recording."
   - title: The overlay is a separate process, read-only on the store
     heldBy: "SQLite's read-only open flag, plus a test that scans the overlay's source for any writer, lock or log-file name."
@@ -296,7 +296,7 @@ Real `win_rates` output from a recorded session, reformatted and abridged. Six g
 ```
 
 <View n={5} kind="Threads in one process" title="The overlay reads the store and never writes it"
-  caption="Amber marks the snapshot: a test fails if its serialized keys differ from an allow-list of 40 paths. A second, source-scan test fails if the overlay's code names a writer, the lock or the log file."
+  caption="Amber marks the snapshot: a test fails if its serialized keys differ from an allow-list of 42 paths. A second, source-scan test fails if the overlay's code names a writer, the lock or the log file."
   keyLabel="Overlay path, edge by edge" rows={overlayKey}>
 <Overlay />
 <Fragment slot="answer">
