@@ -79,7 +79,7 @@
   <text class="tech" x="24" y="473">egui · glow</text>
   <text class="lane-label" x="306" y="409" text-anchor="end">MCP PROCESS</text>
   <text class="name" x="192" y="440">MCP server</text>
-  <text class="note" x="192" y="457">19 read-only tools</text>
+  <text class="note" x="192" y="457">20 read-only tools</text>
   <text class="tech" x="192" y="473">rmcp · tokio</text>
 
   <text class="lbl" x="198" y="513">stdio</text>
